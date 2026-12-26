@@ -1214,9 +1214,10 @@ Suggerimenti utili per la connessione:
             self.device_listbox.after(0, update_listbox)
 
         except Exception as e:
-            print(f"Errore durante la scansione: {e}")
+            messaggio = f"Errore durante la scansione: {e}"
+            print(messaggio)
             def show_error():
-                messagebox.showerror("Errore", f"Errore durante la scansione: {e}")
+                messagebox.showerror("Errore", messaggio)
             self.after(0, show_error)
 
     async def read_and_plot_live(self):
