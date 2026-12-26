@@ -6,7 +6,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from bleak import BleakScanner,BleakClient
 import asyncio,threading
 import math,random,time
-import serial,serial.tools.list_ports_windows
+import serial,serial.tools.list_ports
 from datetime import datetime
 
 SERVICE_UUID = "12345678_1234_5678_1234_56789abcdef0"
@@ -957,6 +957,10 @@ Suggerimenti utili per la connessione:
             print("Clic fuori dal grafico")
             return None
 
+        if not self.tree_indexes:
+            print("Nessun dato nel grafico")
+            return None
+
         # Distanza minima per considerare "vicino"
         max = self.tree_indexes[-1]
 
@@ -1214,9 +1218,10 @@ Suggerimenti utili per la connessione:
             self.device_listbox.after(0, update_listbox)
 
         except Exception as e:
-            print(f"Errore durante la scansione: {e}")
+            messaggio = f"Errore durante la scansione: {e}"
+            print(messaggio)
             def show_error():
-                messagebox.showerror("Errore", f"Errore durante la scansione: {e}")
+                messagebox.showerror("Errore", messaggio)
             self.after(0, show_error)
 
     async def read_and_plot_live(self):
@@ -1329,7 +1334,7 @@ Suggerimenti utili per la connessione:
 
 #Funzione lettura porta seriale collegata ad esp32
     def find_esp32(self):
-        ports = serial.tools.list_ports_windows.comports()
+        ports = serial.tools.list_ports.comports()
         for port in ports:
             if "USB" in port.description or "UART" in port.description:
                 print(f"Trovato ESP32: {port.device} - {port.description}")
