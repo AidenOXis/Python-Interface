@@ -957,6 +957,10 @@ Suggerimenti utili per la connessione:
             print("Clic fuori dal grafico")
             return None
 
+        if not self.tree_indexes:
+            print("Nessun dato nel grafico")
+            return None
+
         # Distanza minima per considerare "vicino"
         max = self.tree_indexes[-1]
 
